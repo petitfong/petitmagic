@@ -437,6 +437,64 @@
 ════════════════════════════════════════ -->
 <div class="page active" id="page-daily">
 
+  <!-- 재료·기구·기계 확인 루틴 -->
+  <div class="section" id="routine-section">
+    <div class="section-head">
+      <span class="icon">🧰</span>
+      <span class="title">재료 · 기구셋팅 · 기계 · 환경 확인</span>
+      <span class="sub" id="routine-count"></span>
+    </div>
+    <div class="section-body" id="routine-body"></div>
+  </div>
+
+<script>
+// ── 재료·기구·기계 확인 루틴 설정 ──
+// 항목을 바꾸려면 items 안의 문구만 추가·수정·삭제하세요. 개수는 자동 계산됩니다.
+const ROUTINE = [
+  { key:'material', icon:'📦', label:'재료', items:['사용한 재료 보충', '부족·발주할 재료 확인'], memo:'부족하거나 발주할 재료' },
+  { key:'tool',     icon:'🪥', label:'기구셋팅', items:['기본진료기구 각 체어별 확인·셋팅 완료', '세척·소독·멸균 완료', '개수·파손 확인'],     memo:'파손·분실·부족한 기구' },
+  { key:'machine',  icon:'⚙️', label:'기계', items:['작동 이상 여부 확인', '마감 시 전원 확인'],   memo:'이상 있는 기계와 증상' },
+  { key:'env',      icon:'🏠', label:'환경', items:['로비 정리·청결', '화장실 청결·비품', '인터넷 연결 상태', '실내 온도'], memo:'조치가 필요한 곳과 내용' },
+];
+
+function routineToggle(el) {
+  el.classList.toggle('checked');
+  routineCount();
+}
+function routineCount() {
+  const all  = document.querySelectorAll('#routine-body .check-item').length;
+  const done = document.querySelectorAll('#routine-body .check-item.checked').length;
+  const badge = document.getElementById('routine-count');
+  badge.textContent = done + ' / ' + all;
+  badge.style.color      = done === all ? 'var(--green)' : 'var(--text-soft)';
+  badge.style.fontWeight = done === all ? '700' : '400';
+}
+function routineReport() {
+  let all = 0, done = 0, lines = '';
+  ROUTINE.forEach(r => {
+    const items = [...document.querySelectorAll('#routine-' + r.key + ' .check-item')];
+    const left  = items.filter(el => !el.classList.contains('checked')).map(el => el.textContent.trim());
+    const memo  = document.getElementById('routine-memo-' + r.key).value.trim();
+    all  += items.length;
+    done += items.length - left.length;
+    lines += `  · ${r.label}: ${left.length ? '미확인 — ' + left.join(', ') : '확인 완료'}\n`;
+    if (memo) lines += `    ⚠️ ${memo}\n`;
+  });
+  return `\n🧰 재료·기구셋팅·기계·환경 확인 (${done}/${all})\n` + lines;
+}
+
+document.getElementById('routine-body').innerHTML = ROUTINE.map(r => `
+  <div id="routine-${r.key}" style="margin-bottom:12px;">
+    <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">${r.icon} ${r.label}</div>
+    <div class="check-grid">
+      ${r.items.map(t => `<div class="check-item" onclick="routineToggle(this)"><div class="check-box"></div><span class="check-text">${t}</span></div>`).join('')}
+    </div>
+    <input type="text" id="routine-memo-${r.key}" aria-label="${r.label} 메모" placeholder="${r.memo} (있을 때만)"
+      style="width:100%;margin-top:4px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text);background:var(--cream);">
+  </div>`).join('');
+routineCount();
+</script>
+
   <!-- 오늘 알람 배너 -->
   <div id="day-banner" style="background:var(--green);color:var(--white);border-radius:12px;padding:14px 18px;margin-bottom:14px;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
@@ -2894,6 +2952,9 @@ function formatDailyReport() {
   } else {
     msg += `  미완료\n`;
   }
+
+  // 재료·기구·기계 확인
+  msg += routineReport();
 
   // 주간 점검 체크 (수/금/토)
   if (weeklyChecked.length) {
