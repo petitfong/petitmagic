@@ -441,10 +441,20 @@
   <div class="section" id="routine-section">
     <div class="section-head">
       <span class="icon">🧰</span>
-      <span class="title">재료 · 기구셋팅 · 기계 · 환경 확인</span>
+      <div style="flex:1;min-width:0;">
+        <div class="title" style="word-break:keep-all;">재료 · 기구셋팅 · 기계 · 환경 확인 <span style="display:inline-block;white-space:nowrap;background:var(--gold-light);border:1px solid var(--gold);color:var(--text);border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;">오전 미팅 9시 20분</span></div>
+        <div id="routine-status" style="font-size:12px;font-weight:700;margin-top:2px;"></div>
+      </div>
       <span class="sub" id="routine-count"></span>
+      <button id="routine-fold" onclick="routineFold()" style="display:none;margin-left:8px;padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:white;color:var(--text-soft);font-size:12px;cursor:pointer;font-family:inherit;">펼치기</button>
     </div>
-    <div class="section-body" id="routine-body"></div>
+    <div class="section-body" id="routine-wrap">
+      <div id="routine-body"></div>
+      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">📝 그 외 보고</div>
+      <textarea id="routine-etc" oninput="routineSave()" aria-label="그 외 보고" rows="3" placeholder="원장님께 전할 내용을 자유롭게 적어 주세요"
+        style="width:100%;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;line-height:1.5;font-family:inherit;color:var(--text);background:var(--cream);resize:vertical;"></textarea>
+      <button onclick="routineSubmit()" style="width:100%;padding:14px;border:none;border-radius:12px;background:#FEE500;color:#1a1a1a;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">🌅 카카오톡으로 아침 보고 전송</button>
+    </div>
   </div>
 
 <script>
@@ -453,13 +463,14 @@
 const ROUTINE = [
   { key:'material', icon:'📦', label:'재료', items:['사용한 재료 보충', '부족·발주할 재료 확인'], memo:'부족하거나 발주할 재료' },
   { key:'tool',     icon:'🪥', label:'기구셋팅', items:['기본진료기구 각 체어별 확인·셋팅 완료', '세척·소독·멸균 완료', '개수·파손 확인'],     memo:'파손·분실·부족한 기구' },
-  { key:'machine',  icon:'⚙️', label:'기계', items:['작동 이상 여부 확인', '마감 시 전원 확인'],   memo:'이상 있는 기계와 증상' },
+  { key:'machine',  icon:'⚙️', label:'기계', items:['작동 이상 여부 확인', '전원 켜짐 확인'],   memo:'이상 있는 기계와 증상' },
   { key:'env',      icon:'🏠', label:'환경', items:['로비 정리·청결', '화장실 청결·비품', '인터넷 연결 상태', '실내 온도'], memo:'조치가 필요한 곳과 내용' },
 ];
 
 function routineToggle(el) {
   el.classList.toggle('checked');
   routineCount();
+  routineSave();
 }
 function routineCount() {
   const all  = document.querySelectorAll('#routine-body .check-item').length;
@@ -480,7 +491,63 @@ function routineReport() {
     lines += `  · ${r.label}: ${left.length ? '미확인 — ' + left.join(', ') : '확인 완료'}\n`;
     if (memo) lines += `    ⚠️ ${memo}\n`;
   });
-  return `\n🧰 재료·기구셋팅·기계·환경 확인 (${done}/${all})\n` + lines;
+  const now   = new Date();
+  const day   = ['일','월','화','수','목','금','토'][now.getDay()];
+  const etc   = document.getElementById('routine-etc').value.trim();
+  const bar   = '─'.repeat(24);
+  return `[쁘띠치과 아침보고]\n📅 ${now.getMonth()+1}/${now.getDate()}(${day}) ${routineTime(now)}\n${bar}\n`
+    + `\n🧰 재료·기구셋팅·기계·환경 확인 (${done}/${all})\n` + lines + (etc ? `\n📝 그 외 보고\n${etc}\n` : '') + `${bar}\n🏥 쁘띠치과`;
+}
+function routineTime(d) { return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function routineToday() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+
+// 오늘 체크한 내용은 이 기기에만 보관하고, 날짜가 바뀌면 새로 시작합니다.
+let routineDate = '', routineSent = '';
+function routineSave() {
+  const data = {
+    date: routineDate, sent: routineSent,
+    etc: document.getElementById('routine-etc').value,
+    checks: [...document.querySelectorAll('#routine-body .check-item.checked')].map(el => el.textContent.trim()),
+    memos: ROUTINE.map(r => document.getElementById('routine-memo-' + r.key).value),
+  };
+  try { localStorage.setItem('petitMorningRoutine', JSON.stringify(data)); } catch(e) {}
+}
+function routineLoad() {
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem('petitMorningRoutine')) || {}; } catch(e) {}
+  routineDate = routineToday();
+  if (data.date !== routineDate) data = {};
+  routineSent = data.sent || '';
+  const checks = data.checks || [];
+  document.querySelectorAll('#routine-body .check-item').forEach(el =>
+    el.classList.toggle('checked', checks.includes(el.textContent.trim())));
+  ROUTINE.forEach((r, i) => { document.getElementById('routine-memo-' + r.key).value = (data.memos || [])[i] || ''; });
+  document.getElementById('routine-etc').value = data.etc || '';
+  routineCount();
+  routineShow(!routineSent);
+}
+function routineShow(open) {
+  const status = document.getElementById('routine-status');
+  status.textContent = routineSent ? '✅ 아침 보고 작성 ' + routineSent : '🌅 아침 보고 전';
+  status.style.color = routineSent ? 'var(--green)' : 'var(--red)';
+  document.getElementById('routine-wrap').style.display = open ? '' : 'none';
+  const btn = document.getElementById('routine-fold');
+  btn.style.display = routineSent ? '' : 'none';
+  btn.textContent   = open ? '접기' : '펼치기';
+}
+function routineFold() {
+  routineShow(document.getElementById('routine-wrap').style.display === 'none');
+}
+function routineNewDay() {
+  if (routineDate !== routineToday()) routineLoad();
+}
+async function routineSubmit() {
+  const msg = routineReport();
+  await copyReport(msg);
+  routineSent = routineTime(new Date());
+  routineSave();
+  routineShow(false);
+  showKakaoModal(msg, '🌅 아침보고 전송');
 }
 
 document.getElementById('routine-body').innerHTML = ROUTINE.map(r => `
@@ -489,10 +556,12 @@ document.getElementById('routine-body').innerHTML = ROUTINE.map(r => `
     <div class="check-grid">
       ${r.items.map(t => `<div class="check-item" onclick="routineToggle(this)"><div class="check-box"></div><span class="check-text">${t}</span></div>`).join('')}
     </div>
-    <input type="text" id="routine-memo-${r.key}" aria-label="${r.label} 메모" placeholder="${r.memo} (있을 때만)"
+    <input type="text" id="routine-memo-${r.key}" oninput="routineSave()" aria-label="${r.label} 메모" placeholder="${r.memo} (있을 때만)"
       style="width:100%;margin-top:4px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text);background:var(--cream);">
   </div>`).join('');
-routineCount();
+routineLoad();
+setInterval(routineNewDay, 60000);
+document.addEventListener('visibilitychange', routineNewDay);
 </script>
 
   <!-- 오늘 알람 배너 -->
@@ -1739,8 +1808,8 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_0G8R5Umor5AS627oG
 // ── 날짜·요일·주차 계산 및 오늘의 할일 알람
 (function(){
   const today = new Date();
-  const ymd   = today.toISOString().slice(0,10);
-  const ym    = today.toISOString().slice(0,7);
+  const ymd   = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  const ym    = ymd.slice(0,7);
   const DAYS  = ['일','월','화','수','목','금','토'];
   const dow   = today.getDay();   // 0=일 3=수 5=금 6=토
   const date  = today.getDate();
@@ -2368,7 +2437,7 @@ let drCurrentFilter = 'all';
 let drCurrentStatus = 'wait';
 let drSelectedDocs = [];
 const drToday = new Date();
-const drTodayStr = drToday.toISOString().split('T')[0];
+const drTodayStr = drToday.getFullYear() + '-' + String(drToday.getMonth()+1).padStart(2,'0') + '-' + String(drToday.getDate()).padStart(2,'0');
 
 // 탭 전환
 function drShowTab(id, el) {
@@ -2953,9 +3022,6 @@ function formatDailyReport() {
     msg += `  미완료\n`;
   }
 
-  // 재료·기구·기계 확인
-  msg += routineReport();
-
   // 주간 점검 체크 (수/금/토)
   if (weeklyChecked.length) {
     msg += `\n🗂️ 주간 점검\n`;
@@ -3044,6 +3110,21 @@ function checkRequiredDaily() {
   return missing;
 }
 
+async function copyReport(msg) {
+  try {
+    await navigator.clipboard.writeText(msg);
+  } catch(e) {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = msg;
+    ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
 async function submitReport(type) {
   const btn = document.querySelector('#page-' + type + ' .btn-submit');
 
@@ -3069,18 +3150,7 @@ async function submitReport(type) {
     const msg = formatDailyReport();
 
     // 1) 클립보드 복사
-    try {
-      await navigator.clipboard.writeText(msg);
-    } catch(e) {
-      // fallback
-      const ta = document.createElement('textarea');
-      ta.value = msg;
-      ta.style.cssText = 'position:fixed;opacity:0;';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
+    await copyReport(msg);
 
     // 2) 미리보기 모달 띄우기
     showKakaoModal(msg);
@@ -3167,7 +3237,7 @@ async function submitReport(type) {
 }
 
 // ── 카카오톡 전송 모달
-function showKakaoModal(msg) {
+function showKakaoModal(msg, title = '📋 일일보고 전송') {
   // 기존 모달 제거
   const prev = document.getElementById('kakao-modal');
   if (prev) prev.remove();
@@ -3190,7 +3260,7 @@ function showKakaoModal(msg) {
     ">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="width:36px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 16px;"></div>
-        <div style="font-size:16px;font-weight:700;color:#1a2e25;">📋 일일보고 전송</div>
+        <div style="font-size:16px;font-weight:700;color:#1a2e25;">${title}</div>
         <div style="font-size:12px;color:#888;margin-top:4px;">메시지가 클립보드에 복사되었습니다</div>
       </div>
 
