@@ -385,6 +385,22 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
 <link rel="stylesheet" href="petit-design.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+<style>
+/* PETIT VALUE SYSTEM: page-local additions */
+.pv-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.pv-principle{border:1px solid #C5E8DC;border-top:3px solid #007A54;background:#fff;border-radius:10px;padding:18px;min-width:0}
+.pv-principle h3{font-family:var(--font-title);font-size:20px;line-height:1.4;color:#007A54;margin:8px 0 10px}
+.pv-principle .pv-en{font-size:12px;font-weight:700;letter-spacing:.12em;color:#007A54}
+.pv-principle p,.pv-principle li{font-size:14px;line-height:1.75;color:#1A1A18}
+.pv-principle a{display:inline-block;color:#007A54;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+.pv-message{padding:22px;background:#E8F5F0;border:1px solid #C5E8DC;border-radius:12px;color:#1A1A18;line-height:1.85;font-size:15px;margin:20px 0}
+.pv-message strong{display:block;color:#007A54;font-size:18px;margin-bottom:8px;font-weight:650}
+.pv-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pv-questions article{border:1px solid #E0E0DA;background:#fff;border-radius:10px;padding:16px}
+.pv-questions h3{font-size:16px;line-height:1.5;color:#007A54;margin-bottom:6px}
+.pv-questions p{font-size:14px;line-height:1.7;color:#1A1A18}
+@media(max-width:640px){.pv-principles{grid-template-columns:1fr}.pv-questions{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -417,6 +433,20 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
 <div class="main">
 <div class="wrap">
 
+  <section class="sec">
+    <div class="sec-kw">환자에게 드리는 약속</div>
+    <h2 class="sec-title">당신의 이야기를 듣는 것에서<br>진료를 시작합니다</h2>
+    <p class="sec-body">어디가 불편한지, 무엇이 가장 걱정되는지, 어떤 건강한 변화를 원하시는지 먼저 듣겠습니다. 충분한 대화로 진료에 대한 긴장을 덜고, 자신의 상태와 치료 선택지를 이해할 수 있도록 돕겠습니다.</p>
+    <div class="pv-message"><strong>당신의 건강한 삶이 진료의 목적입니다.</strong>치료를 결정하는 주인공은 환자입니다. 쁘띠치과는 현재 상태와 필요한 치료, 가능한 대안과 한계, 예상되는 기간과 비용을 설명하고 환자의 선택을 존중하겠습니다.</div>
+    <h2 class="sec-title">건강한 미소를 위한 세 가지 방향</h2>
+    <div class="pv-principles">
+<article class="pv-principle"><span class="pv-en">CARE</span><h3>가꾸고</h3><p>치아와 잇몸을 건강하게 관리하는 방법을 함께 배우고, 개인의 상태에 맞는 예방과 습관 관리를 돕습니다.</p><a href="petit_prevention.html">예방과 습관 관리 →</a></article>
+<article class="pv-principle"><span class="pv-en">PRESERVE</span><h3>지키고</h3><p>남아 있는 자연치아의 구조와 기능을 존중하며, 발치나 삭제에 앞서 보존 가능성과 치료 대안을 살핍니다.</p><a href="petit_natural_tooth.html">자연치아살리기 →</a></article>
+<article class="pv-principle"><span class="pv-en">BALANCE</span><h3>균형을 찾습니다</h3><p>치아와 턱, 입술과 혀의 기능을 함께 살피고, 환자에게 알맞은 치료 방향을 찾습니다.</p><a href="petit_diagnosis.html">정밀 교합진단 →</a></article>
+</div>
+  </section>
+  <div class="divider"></div>
+
   <!-- 일상과 연결 -->
   <section class="sec">
     <div class="sec-kw">치과와 일상의 연결</div>
@@ -424,7 +454,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
     <p class="sec-body">
       치아 건강을 지키는 것은 단순히 양치질을 잘하는 것이 아닙니다.<br>
       우리가 하루 동안 반복하는 <strong>작은 습관들 속에서 건강한 교합</strong>이 만들어지고,<br>
-      건강한 교합이 자연치아를 살리는 필수 조건이 됩니다.
+      치아와 잇몸의 상태, 교합과 생활습관을 함께 살피는 것이 자연치아를 지키는 데 도움이 될 수 있습니다.
     </p>
 
     <div class="moments">
@@ -434,7 +464,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
       </div>
       <div class="moment">
         <div class="moment-icon"></div>
-        <div class="moment-body"><div class="moment-title">씹기</div><div class="moment-desc">바르게 씹는 습관이 교합과 턱 건강을 결정합니다</div></div>
+        <div class="moment-body"><div class="moment-title">씹기</div><div class="moment-desc">씹는 습관은 치아와 턱에 가해지는 힘을 살필 때 고려하는 요소입니다</div></div>
       </div>
       <div class="moment">
         <div class="moment-icon"></div>
@@ -480,7 +510,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
   <!-- 지향하는 것 -->
   <section class="sec">
     <div class="sec-kw">쁘띠치과가 지향하는 것</div>
-    <h2 class="sec-title">근본 원인 치료를 통해<br>삶을 바꾸는 치과</h2>
+    <h2 class="sec-title">불편의 원인을 살피고<br>건강한 변화를 돕는 치과</h2>
 
     <div class="reasons">
       <div class="reason" onclick="this.classList.toggle('open')">
@@ -532,13 +562,13 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
         <div class="pm-head" style="background:linear-gradient(160deg,#4a7a5a,#009B6B)">
           <div class="pm-who">어린이에게</div>
           <div class="pm-title">꿈을 꿀 수 있는<br>편안한 치과</div>
-          <div class="pm-vow">건강하게 성장하도록 책임집니다</div>
+          <div class="pm-vow">아이의 성장을 존중합니다</div>
         </div>
         <div class="pm-body">
-          <div class="pm-lead">치아가 <strong>제 시기, 제 자리</strong>에 나도록 도와주고 턱과 얼굴이 바르게 성장하도록 합니다.</div>
+          <div class="pm-lead">치아의 맹출과 턱·얼굴의 성장 과정을 살피고, 필요한 시기에 필요한 만큼 돕습니다.</div>
           <div class="pm-tags"><span>충치예방</span><span>치아 비뚤어짐</span><span>발음 부정확</span><span>손가락 빨기</span><span>혀내밀기</span><span>코골이</span></div>
           <div class="pm-treat">성장교정<br>바른미소디자인훈련</div>
-          <div class="pm-note">아이들이 치과를 두려운 곳이 아닌 <strong>편안하게 성장을 맡길 수 있는 곳</strong>으로 느끼도록 합니다. 올바른 교합과 성장 방향을 함께 설계합니다.</div>
+          <div class="pm-note">아이의 성장을 존중합니다.<br>아이마다 다른 성장의 속도와 방향을 살피고,<br>필요한 순간에 필요한 만큼 돕습니다.<br>아름다움은 정해진 모양을 만드는 데 있지 않습니다.<br>건강하게 자라고, 편안하게 기능하며,<br>자기만의 조화를 이루어 가는 과정 속에 있습니다.</div>
           <a class="pm-link" href="petit_pediatric.html">어린이 성장교정 자세히 보기 &rarr;</a>
         </div>
       </div>
@@ -553,7 +583,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
           <div class="pm-lead">최대한 <strong>비발치·비수술</strong>로 부정교합을 치료합니다.</div>
           <div class="pm-tags"><span>주걱턱</span><span>돌출</span><span>무턱</span><span>안면비대칭</span><span>개구교합</span><span>몸의 불균형</span></div>
           <div class="pm-treat">4D 입체교정<br>바른턱얼굴 교합치료</div>
-          <div class="pm-note">치아 배열만 바꾸면 기능은 그대로 남습니다. <strong>골격·치아·기능을 함께</strong> 다뤄야 오래 유지됩니다. 평생 유지하는 습관을 만들어 드립니다.</div>
+          <div class="pm-note">치아 배열뿐 아니라 <strong>골격·치아·기능을 함께</strong> 평가하고, 개인의 상태에 맞는 치료와 유지관리 방법을 안내합니다.</div>
           <a class="pm-link" href="petit_4d_ortho.html">4D 입체교정 장치 보기 &rarr;</a>
         </div>
       </div>
@@ -562,7 +592,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
         <div class="pm-head" style="background:linear-gradient(160deg,#2a5040,#005A3C)">
           <div class="pm-who">중장년층에게</div>
           <div class="pm-title">신뢰할 수 있는<br>평생 파트너</div>
-          <div class="pm-vow">기능의 회복과 삶의 질 향상을 약속합니다</div>
+          <div class="pm-vow">편안한 기능과 건강한 삶을 돕겠습니다</div>
         </div>
         <div class="pm-body">
           <div class="pm-lead">뽑기 전에 <strong>살릴 수 있는지</strong>를 먼저 확인합니다.</div>
