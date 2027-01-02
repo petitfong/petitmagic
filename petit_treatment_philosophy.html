@@ -375,6 +375,22 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
 <link rel="stylesheet" href="petit-design.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+<style>
+/* PETIT VALUE SYSTEM: page-local additions */
+.pv-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.pv-principle{border:1px solid #C5E8DC;border-top:3px solid #007A54;background:#fff;border-radius:10px;padding:18px;min-width:0}
+.pv-principle h3{font-family:var(--font-title);font-size:20px;line-height:1.4;color:#007A54;margin:8px 0 10px}
+.pv-principle .pv-en{font-size:12px;font-weight:700;letter-spacing:.12em;color:#007A54}
+.pv-principle p,.pv-principle li{font-size:14px;line-height:1.75;color:#1A1A18}
+.pv-principle a{display:inline-block;color:#007A54;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+.pv-message{padding:22px;background:#E8F5F0;border:1px solid #C5E8DC;border-radius:12px;color:#1A1A18;line-height:1.85;font-size:15px;margin:20px 0}
+.pv-message strong{display:block;color:#007A54;font-size:18px;margin-bottom:8px;font-weight:650}
+.pv-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pv-questions article{border:1px solid #E0E0DA;background:#fff;border-radius:10px;padding:16px}
+.pv-questions h3{font-size:16px;line-height:1.5;color:#007A54;margin-bottom:6px}
+.pv-questions p{font-size:14px;line-height:1.7;color:#1A1A18}
+@media(max-width:640px){.pv-principles{grid-template-columns:1fr}.pv-questions{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -393,7 +409,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-kw">건강한 치료, 아름다운 치료</div>
-    <h1 class="hero-title">예방과 습관부터,<br>보존과 재생까지.<br><em>근본을 바꿉니다.</em></h1>
+    <h1 class="hero-title">예방과 습관부터,<br>보존과 재생까지.<br><em>불편의 원인을 살핍니다.</em></h1>
     <p class="hero-sub">
       치료하더라도 기존 치아를 더 보존하고 건강하게 사용할 수 있도록 합니다.<br>
       스스로 건강해지고, 나다운 아름다움을 가지는 것이 최종 목표입니다.
@@ -402,6 +418,28 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
 </section>
 
 <div class="wrap">
+
+  <section class="sec">
+    <div class="sec-kw">PETIT VALUE</div>
+    <h2 class="sec-title">가꾸고, 지키고,<br>균형을 찾습니다</h2>
+    <p class="sec-body">치료는 그 자체가 목적이 아닙니다. 환자가 원하는 건강한 변화를 위해 현재 상태를 살피고, 필요한 치료와 관리 방법을 함께 결정합니다.</p>
+    <div class="pv-principles">
+<article class="pv-principle"><span class="pv-en">CARE</span><h3>가꾸고</h3><p>치아와 잇몸을 건강하게 관리하는 방법을 함께 배우고, 개인의 상태에 맞는 예방과 습관 관리를 돕습니다.</p><a href="petit_prevention.html">예방과 습관 관리 →</a></article>
+<article class="pv-principle"><span class="pv-en">PRESERVE</span><h3>지키고</h3><p>남아 있는 자연치아의 구조와 기능을 존중하며, 발치나 삭제에 앞서 보존 가능성과 치료 대안을 살핍니다.</p><a href="petit_natural_tooth.html">자연치아살리기 →</a></article>
+<article class="pv-principle"><span class="pv-en">BALANCE</span><h3>균형을 찾습니다</h3><p>치아와 턱, 입술과 혀의 기능을 함께 살피고, 환자에게 알맞은 치료 방향을 찾습니다.</p><a href="petit_diagnosis.html">정밀 교합진단 →</a></article>
+</div>
+    <div class="pv-message"><strong>건강한 치료와 아름다운 치료</strong>CARE와 PRESERVE는 건강한 상태를 유지하고 보존하는 기본입니다. BALANCE는 치아와 턱, 구강기능의 조화를 살피는 방향입니다. 세 가지는 서로 분리된 치료가 아니라 개인의 상태에 맞게 연결됩니다.</div>
+  </section>
+  <div class="divider"></div>
+  <section class="sec">
+    <div class="sec-kw">치료를 결정하기 전에</div>
+    <h2 class="sec-title">환자가 알고 싶은 여섯 가지</h2>
+    <div class="pv-questions">
+      <article><h3>나의 상태는 어떤가요?</h3><p>불편의 원인과 현재 검사 결과를 설명합니다.</p></article><article><h3>무엇이 달라질 수 있나요?</h3><p>치료의 목적과 기대하는 변화를 설명합니다.</p></article><article><h3>저에게 적합한 방법인가요?</h3><p>가능한 치료 대안과 각각의 장단점, 한계를 안내합니다.</p></article><article><h3>어떤 과정을 거치나요?</h3><p>치료 단계, 예상 기간과 방문 횟수를 안내합니다.</p></article><article><h3>어떤 부담이 있나요?</h3><p>예상 비용, 통증, 불편 및 위험을 안내합니다.</p></article><article><h3>치료 후에는 어떻게 관리하나요?</h3><p>경과 확인과 유지관리 방법을 안내합니다.</p></article>
+    </div>
+    <div class="pv-message"><strong>충분히 이해한 후 결정하세요.</strong>환자마다 상태와 목표가 다릅니다. 치료 방법과 결과, 기간은 개별 진단에 따라 달라질 수 있으며, 결정에 필요한 시간을 존중하겠습니다.</div>
+  </section>
+  <div class="divider"></div>
 
   <!-- 두 가지 치료 영역 -->
   <section class="sec">
@@ -445,7 +483,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
     </div>
 
     <div class="tw-note">
-      건강함과 아름다움은 각각이 아닙니다. <strong>교합이 안정되고 기능이 회복되면, 얼굴은 자연스럽게 아름다워집니다.</strong>
+      건강함과 아름다움은 서로 연결되어 있습니다. <strong>편안한 기능과 개인의 자연스러운 조화를 함께 추구합니다.</strong>
     </div>
   </section>
 
@@ -454,7 +492,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
   <!-- 치료 흐름 -->
   <section class="sec">
     <div class="sec-kw">치료 원칙</div>
-    <h2 class="sec-title">예방에서 재건까지,<br>이 순서로 진행합니다</h2>
+    <h2 class="sec-title">예방에서 재건까지,<br>상태에 맞는 방법을 찾습니다</h2>
     <div class="flow">
       <div class="flow-step">
         <div class="fs-circle"></div>
@@ -522,7 +560,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
           <div class="feat-arr">▼</div>
         </div>
         <div class="feat-body">
-          <p>치료는 진료실에서만 끝나지 않습니다. <strong>양치질 교육, 입술·혀·호흡·자세 훈련, 바르게 씹고 삼키기</strong> 교육을 통해 치료 효과가 일상에서 유지됩니다.</p>
+          <p>치료는 진료실에서만 끝나지 않습니다. <strong>양치질 교육, 입술·혀·호흡·자세 훈련, 바르게 씹고 삼키기</strong> 교육을 통해 치료 후 건강한 습관과 유지관리를 돕습니다.</p>
           <p>쁘띠치과는 이를 <strong>바른미소 디자인 센터</strong>로 운영합니다. 환자 스스로 건강해지는 것이 목표입니다.</p>
           <div class="feat-chips">
             <div class="fc">양치질 교육</div>
@@ -565,7 +603,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
           <div class="feat-arr">▼</div>
         </div>
         <div class="feat-body">
-          <p>치료가 실패해도 환자가 이중으로 부담하지 않도록 <strong>보증 책임제</strong>를 운영합니다.</p>
+          <p>일부 후속 치료에 기존 비급여 비용을 이관하는 <strong>보증 책임제</strong>를 운영합니다. 적용 조건은 치료 전에 개별 안내합니다.</p>
           <div class="feat-chips">
             <div class="fc go">1년 보증</div>
             <div class="fc">비용 이관</div>
@@ -588,7 +626,7 @@ h2.sec-title,h2{font-family:'TmonMonsori',serif;font-weight:400;letter-spacing:-
         <div class="wi"><div class="wi-dot"></div><div class="wi-body"><strong>자연치아살리기</strong> (흔들리는 치아, 부러진 치아, 치아 재이식) — 비보험 비용 납부 후 실패 시 보증 제공</div></div>
         <div class="wi"><div class="wi-dot"></div><div class="wi-body"><strong>무삭제레진 원데이보철</strong> — 1년 이내 신경치료·크라운·임플란트 진행 시 비용 이관</div></div>
       </div>
-      <div class="w-note">※ 보험 비용은 보증 대상에 포함되지 않습니다. 환자를 위한 쁘띠치과만의 서비스입니다.</div>
+      <div class="w-note">※ 보험 비용은 보증 대상에 포함되지 않습니다. 적용 대상과 조건은 치료 전에 확인해 주세요. 치료 결과 자체를 보장하는 제도는 아닙니다.</div>
     </div>
   </section>
 
