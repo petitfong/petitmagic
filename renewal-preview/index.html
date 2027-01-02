@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생활의 기본, 쁘띠치과 | 가꾸고, 지키고, 균형을 찾습니다</title>
+<meta name="description" content="대구 쁘띠치과의원. 자연치아 보존, 예방과 습관 관리, 바른턱얼굴 교합치료. 환자의 이야기를 듣고 진단과 치료 선택을 함께합니다.">
+<link rel="stylesheet" href="../petit-design.css">
+<style>
+:root{--ink:#172b23;--muted:#505f56;--line:#dce5df;--paper:#fafaf9}
+body{background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #8A6820;outline-offset:4px}
+.pv-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.pv-nav-inner{max-width:1120px;margin:auto;min-height:62px;padding:10px 24px;display:flex;align-items:center;gap:10px}
+.pv-brand{font-family:var(--font-title);font-size:19px;line-height:1.25;color:#007A54;margin-right:auto}
+.pv-brand small{display:block;font:500 10px var(--font-body);color:var(--muted);letter-spacing:.08em}
+.pv-search{font-size:13px;font-weight:650;padding:7px;color:#007A54}
+.pv-kakao{background:#FEE500;color:#191919;border-radius:100px;padding:7px 13px;font-size:12px;font-weight:650;white-space:nowrap}
+.pv-wrap{max-width:1120px;margin:auto;padding:0 28px}
+.pv-hero{background:#E8F5F0;border-bottom:1px solid #C5E8DC}
+.pv-hero .pv-wrap{padding-top:76px;padding-bottom:70px;display:grid;grid-template-columns:1.4fr .85fr;gap:54px;align-items:center}
+.pv-kicker{font-size:13px;color:#007A54;font-weight:650;letter-spacing:.12em;margin-bottom:16px}
+.pv-hero h1{font:normal clamp(33px,5.4vw,62px)/1.22 var(--font-title);letter-spacing:-.04em}
+.pv-hero h1 span{color:#007A54}
+.pv-hero p{font-size:17px;max-width:490px;margin:22px 0 26px;color:var(--muted);line-height:1.8}
+.pv-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;background:#007A54;color:#fff;border-radius:100px;font-size:15px;font-weight:650}
+.pv-hero-note{border-left:1px solid #a5c9ba;padding:12px 0 12px 28px}
+.pv-hero-note strong{display:block;font:normal 24px/1.5 var(--font-title);color:#007A54;margin-bottom:14px}
+.pv-hero-note p{font-size:15px;margin:0;color:#344a40}
+.pv-section{padding:66px 0;border-bottom:1px solid var(--line)}
+.pv-section h2{font:normal clamp(25px,3.5vw,36px)/1.4 var(--font-title);letter-spacing:-.025em;margin-bottom:12px}
+.pv-intro{color:var(--muted);margin-bottom:26px;max-width:700px}
+.pv-concerns{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.pv-concern{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:23px 40px 23px 20px;min-height:122px;transition:border-color .2s,background .2s}
+.pv-concern:hover{border-color:#007A54;background:#f4faf7}
+.pv-concern strong{font-size:17px;display:block;line-height:1.45;margin-bottom:7px}
+.pv-concern p{font-size:14px;color:var(--muted);line-height:1.6}
+.pv-arrow{position:absolute;right:17px;top:24px;color:#007A54;font-size:19px}
+.pv-lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pv-lane{background:#fff;border:1px solid var(--line);border-top:4px solid #007A54;border-radius:12px;padding:26px 22px}
+.pv-lane:nth-child(2){border-top-color:#527c69}.pv-lane:nth-child(3){border-top-color:#a68940}
+.pv-lane .en{font-size:13px;font-weight:700;letter-spacing:.15em;color:#007A54}
+.pv-lane h3{font:normal 25px/1.4 var(--font-title);margin:8px 0 12px}
+.pv-lane p{font-size:15px;color:var(--muted);min-height:88px;margin-bottom:16px}
+.pv-links{display:grid}
+.pv-links a{font-size:14px;font-weight:600;padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#225443}
+.pv-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.pv-journey{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:26px 0}
+.pv-step{border-top:2px solid #83aa98;padding:15px 0}
+.pv-step strong{font-size:17px;display:block;margin-bottom:4px}
+.pv-step p{font-size:14px;color:var(--muted)}
+.pv-inline{font-weight:650;color:#007A54;text-decoration:underline;text-underline-offset:4px}
+.pv-statement{background:#007A54;color:#FAF8F0}
+.pv-statement .pv-wrap{padding-top:48px;padding-bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.pv-statement h2{font:normal 30px/1.45 var(--font-title)}
+.pv-statement p{margin:0 0 16px;line-height:1.8;font-size:16px}
+.pv-statement a{color:#FAF8F0;text-decoration:underline;text-underline-offset:4px}
+.pv-reading{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pv-article{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block}
+.pv-article img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.pv-article div{padding:20px}
+.pv-article h3{font:normal 21px/1.4 var(--font-title);margin-bottom:7px}
+.pv-article p{font-size:14px;color:var(--muted)}
+.pv-article:hover{border-color:#007A54}
+.pv-catalog{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-catalog details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;align-self:start}
+.pv-catalog summary{cursor:pointer;font-size:16px;font-weight:650;color:#007A54;padding:4px 0}
+.pv-catalog .pv-links{margin-top:12px}
+.pv-visit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.pv-visit p{margin-bottom:8px;color:var(--muted)}
+.pv-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.pv-footer{padding:34px 0;background:#f0f3f0;font-size:13px;color:#46594e}
+.pv-footer strong{font-family:var(--font-title);color:#007A54;font-size:17px;display:block;margin-bottom:6px}
+.pv-footer p{margin-top:5px}
+@media(max-width:760px){.pv-wrap{padding-inline:20px}.pv-nav-inner{padding:8px 14px}.pv-hero .pv-wrap{grid-template-columns:1fr;gap:20px;padding-top:44px;padding-bottom:38px}.pv-hero-note{padding:14px 0 0 0;border-left:0;border-top:1px solid #a5c9ba}.pv-hero-note strong{font-size:20px;margin:0 0 6px}.pv-hero p{font-size:16px;margin:17px 0}.pv-section{padding:42px 0}.pv-concerns{grid-template-columns:1fr 1fr;gap:9px}.pv-concern{padding:17px 24px 17px 13px;min-height:130px}.pv-concern strong{font-size:15px}.pv-concern p{font-size:13px}.pv-arrow{right:10px;top:15px}.pv-lanes{grid-template-columns:1fr;gap:12px}.pv-lane{padding:20px}.pv-lane p{min-height:0}.pv-journey{grid-template-columns:1fr;gap:0;margin:16px 0}.pv-step{padding:12px 0;border-top:1px solid var(--line)}.pv-statement .pv-wrap,.pv-visit{grid-template-columns:1fr;gap:20px}.pv-reading{gap:12px}.pv-article div{padding:13px}.pv-article h3{font-size:17px}.pv-catalog{grid-template-columns:1fr}.pv-actions{justify-content:flex-start}.pv-statement h2{font-size:26px}.pv-brand{font-size:17px}}
+@media(max-width:340px){.pv-concerns,.pv-reading{grid-template-columns:1fr}.pv-brand small{display:none}.pv-nav-inner{gap:6px}}
+
+/* BALANCE 10 — everyday life */
+.pv-life{padding:0 0 58px;border-bottom:1px solid var(--line)}
+.pv-life .pv-wrap{position:relative}
+.pv-life-frame{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#f4f1e9;aspect-ratio:1672/941}
+.pv-life-photos{position:absolute;inset:0}
+.pv-life-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms ease}
+.pv-life-photos img.is-active{opacity:1}
+.pv-life-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(248,246,239,.93) 0%,rgba(248,246,239,.84) 24%,rgba(248,246,239,.18) 43%,transparent 57%)}
+.pv-life-copy{position:absolute;z-index:1;left:5%;top:50%;transform:translateY(-50%);max-width:34%}
+.pv-life-copy .en{font-size:12px;font-weight:700;letter-spacing:.14em;color:#527c69;margin-bottom:14px}
+.pv-life-copy h2{font:600 clamp(24px,3vw,41px)/1.42 var(--font-body);letter-spacing:-.045em;color:#273e33;margin:0 0 16px}
+.pv-life-copy p{font-size:15px;line-height:1.8;color:#344a40;margin:0 0 16px}
+.pv-life-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 0}
+.pv-life-controls button{font:600 13px var(--font-body);color:#345142;background:#fff;min-height:44px;border:1px solid #b8cabe;border-radius:24px;padding:8px 15px;cursor:pointer}
+.pv-life-controls button[aria-pressed="true"]{background:#007A54;color:#fff;border-color:#007A54}
+.pv-life-controls button:focus-visible{outline:3px solid #8A6820;outline-offset:3px}
+@media(max-width:760px){.pv-life{padding:0 0 36px}.pv-life-frame{aspect-ratio:auto}.pv-life-photos{position:relative;aspect-ratio:1672/941}.pv-life-frame:after{display:none}.pv-life-copy{position:relative;left:auto;top:auto;transform:none;max-width:none;padding:24px 22px 28px}.pv-life-copy h2{font-size:28px}.pv-life-copy p{font-size:14px}.pv-life-controls{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pv-life-photos img{transition:none}}
+</style>
+</head>
+<body>
+<header class="pv-nav"><nav class="pv-nav-inner" aria-label="주요 메뉴"><a class="pv-brand" href="index.html">쁘띠치과<small>생활의 기본, 쁘띠치과</small></a><a class="pv-search" href="../search.html">검색</a><a class="nav-naver" href="https://booking.naver.com/booking/13/bizes/743904" target="_blank" rel="noopener">예약</a><a class="pv-kakao" href="https://pf.kakao.com/_xbhXYb" target="_blank" rel="noopener">상담</a></nav></header>
+<main>
+<section class="pv-hero"><div class="pv-wrap"><div><div class="pv-kicker">PETIT DENTAL CLINIC · BASIC IS MAGIC</div><h1>편안하게.<br><span>건강하게. 나답게.</span></h1><p>지금의 불편을 이해하고, 내 치아를 오래 쓰고, 편안하게 먹고 웃을 수 있도록. 당신의 이야기를 듣는 것에서 진료를 시작합니다.</p><a class="pv-button" href="#concerns">나의 고민에서 시작하기&nbsp; →</a></div><div class="pv-hero-note"><strong>가꾸고, 지키고,<br>균형을 찾습니다.</strong><p>치료는 건강한 삶을 위한 과정입니다. 현재 상태와 치료 선택지를 함께 살피고, 스스로 결정할 수 있도록 돕겠습니다.</p></div></div></section>
+<section class="pv-section" id="concerns"><div class="pv-wrap"><h2>어떤 고민으로 찾아오셨나요?</h2><p class="pv-intro">지금 가장 궁금한 이야기를 선택해 보세요.</p><div class="pv-concerns"><a class="pv-concern" href="../petit_natural_tooth.html"><strong>내 치아를 오래 쓰고 싶어요</strong><p>발치 전 보존 가능성을 살펴봅니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a><a class="pv-concern" href="../petit_diagnosis.html"><strong>편안하게 씹고 싶어요</strong><p>치아와 턱의 관계, 저작 기능을 살펴봅니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a><a class="pv-concern" href="../petit_pediatric.html"><strong>아이의 성장이 걱정돼요</strong><p>성장 단계에 맞는 도움을 함께 찾습니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a><a class="pv-concern" href="../petit_occlusion_selfcheck.html"><strong>턱이 아프고 불편해요</strong><p>현재 증상과 턱의 기능을 알아봅니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a><a class="pv-concern" href="../petit_prevention.html"><strong>잇몸을 건강하게 관리하고 싶어요</strong><p>구강 상태와 나에게 맞는 관리 방법을 알아봅니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a><a class="pv-concern" href="../petit_smile_design.html"><strong>자연스럽게 웃고 싶어요</strong><p>입술과 혀의 기능, 치아와 미소의 조화를 살핍니다.</p><span class="pv-arrow" aria-hidden="true">→</span></a></div></div></section>
+<section class="pv-section" id="care"><div class="pv-wrap"><h2>건강한 미소를 위한 세 가지 방향</h2><div class="pv-lanes"><article class="pv-lane"><div class="en">CARE</div><h3>가꾸고</h3><p>건강한 치아와 잇몸을 유지하고 스스로 관리하는 힘을 키웁니다.</p><div class="pv-links"><a href="../petit_prevention.html">예방과 양치교육<span aria-hidden="true">↗</span></a><a href="../petit_baby_dental_handbook.html">엄마와 아기 치과수첩<span aria-hidden="true">↗</span></a><a href="../petit_dental_spa.html">바른미소스파<span aria-hidden="true">↗</span></a></div></article><article class="pv-lane"><div class="en">PRESERVE</div><h3>지키고</h3><p>남아 있는 자연치아의 구조와 기능을 존중하고 가능한 보존 방법을 먼저 검토합니다.</p><div class="pv-links"><a href="../petit_natural_tooth.html">자연치아살리기<span aria-hidden="true">↗</span></a><a href="../petit_resin_oneday.html">무삭제·최소삭제 레진<span aria-hidden="true">↗</span></a><a href="../petit_periodontitis.html">치주치료<span aria-hidden="true">↗</span></a></div></article><article class="pv-lane"><div class="en">BALANCE</div><h3>균형을 찾습니다</h3><p>치아와 턱, 입술과 혀의 기능을 함께 살피고 개인에게 알맞은 치료 방향을 찾습니다.</p><div class="pv-links"><a href="../petit_diagnosis.html">정밀 교합진단<span aria-hidden="true">↗</span></a><a href="../petit_treatment_by_age.html">성장과 교합치료<span aria-hidden="true">↗</span></a><a href="../petit_smile_design.html">바른미소디자인<span aria-hidden="true">↗</span></a></div></article></div></div></section>
+<section class="pv-life" id="balance-life" aria-labelledby="balance-life-title"><div class="pv-wrap">
+<div class="pv-life-frame">
+<div class="pv-life-photos" aria-hidden="true"><img class="is-active" src="images/balance-life-01.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><img src="images/balance-life-02.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+<div class="pv-life-copy"><div class="en">BALANCE</div><h2 id="balance-life-title">잘 씹고,<br>편안하게 먹고,<br>함께 웃는 삶.</h2><p>치료는 일상의 건강을 위한 과정입니다. 당신의 편안한 식사와 자연스러운 미소를 함께 생각합니다.</p><a class="pv-inline" href="../petit_smile_design.html">바른미소디자인 살펴보기 →</a></div>
+</div>
+<div class="pv-life-controls" hidden><button type="button" data-life-slide="0" aria-pressed="true">첫 번째 사진</button><button type="button" data-life-slide="1" aria-pressed="false">두 번째 사진</button><button type="button" data-life-toggle>자동 전환 멈춤</button></div>
+</div></section>
+<script>
+(function(){
+ const root=document.getElementById('balance-life'); if(!root)return;
+ const photos=Array.from(root.querySelectorAll('.pv-life-photos img'));
+ const buttons=Array.from(root.querySelectorAll('[data-life-slide]'));
+ const controls=root.querySelector('.pv-life-controls'),toggle=root.querySelector('[data-life-toggle]');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let current=0,timer=null,playing=!reduced.matches;
+ function show(i){current=i;photos.forEach((p,n)=>p.classList.toggle('is-active',n===i));buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));}
+ function sync(){clearInterval(timer);timer=null;toggle.textContent=playing?'자동 전환 멈춤':'자동 전환 시작';if(playing&&!document.hidden)timer=setInterval(()=>show((current+1)%photos.length),8000);}
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{playing=false;show(i);sync();}));
+ toggle.addEventListener('click',()=>{playing=!playing;sync();});
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;sync();}});
+ controls.hidden=false;sync();
+})();
+</script>
+<section class="pv-section" id="journey"><div class="pv-wrap"><h2>첫 만남부터 평생 관리까지</h2><p class="pv-intro">무엇을 치료할지 결정하기 전에, 무엇이 불편하고 무엇을 원하시는지 먼저 듣습니다.</p><div class="pv-journey"><div class="pv-step"><strong>경청</strong><p>불편과 가장 걱정되는 부분을 듣습니다.</p></div><div class="pv-step"><strong>진단</strong><p>현재 상태와 원인을 살핍니다.</p></div><div class="pv-step"><strong>계획</strong><p>치료 대안과 기대효과, 한계, 기간, 비용을 설명합니다.</p></div><div class="pv-step"><strong>치료</strong><p>개별 상태에 맞게 진료하고 경과를 확인합니다.</p></div><div class="pv-step"><strong>관리</strong><p>치료 후 구강건강을 지키는 방법을 안내합니다.</p></div></div><a class="pv-inline" href="../petit_guide.html">첫 방문과 치료 후 안내 보기 →</a></div></section>
+<section class="pv-statement"><div class="pv-wrap"><h2>생활의 기본이 되는 치과</h2><div><p>치아만 고치는 것이 아니라 숨쉬고, 씹고, 삼키고, 웃는 일상의 건강을 함께 살핍니다. 환자 스스로 자신의 건강을 이해하고 지켜갈 수 있도록 돕는 것이 쁘띠치과의 목표입니다.</p><a href="petit_about.html">쁘띠치과의 비전과 미션 →</a> &nbsp; <a href="petit_treatment_philosophy.html">치료 원칙 →</a></div></div></section>
+<section class="pv-section" id="reading"><div class="pv-wrap"><h2>쁘띠 건강 이야기</h2><p class="pv-intro">진료실에서 시작된 배움을 일상에서도 이어갑니다.</p><div class="pv-reading"><a class="pv-article" href="../petit_occlusion_edu.html"><img src="../img3_banner.jpg" alt="교합 이해 안내 이미지" loading="lazy"><div><h3>교합이란 무엇인가</h3><p>왜 같은 치아에 같은 문제가 반복될까요?</p></div></a><a class="pv-article" href="../petit_guide.html"><img src="../guide_banner.jpg" alt="온라인 진료 가이드 안내 이미지" loading="lazy"><div><h3>온라인 진료 가이드</h3><p>첫 방문 안내부터 치료 후 주의사항까지.</p></div></a></div><div class="pv-links" style="margin-top:18px"><a href="../petit_lifecycle_occlusion.html">태어남부터 노년까지 — 생애주기별 교합<span aria-hidden="true">↗</span></a><a href="../petit_baby_dental_handbook.html">쁘띠 엄마와 아기 치과수첩<span aria-hidden="true">↗</span></a></div></div></section>
+<section class="pv-section" id="all"><div class="pv-wrap"><h2>전체 진료 및 안내</h2><div class="pv-catalog"><details><summary>쁘띠치과 소개</summary><div class="pv-links"><a href="petit_about.html">생활의 기본이 되는 치과<span aria-hidden="true">↗</span></a><a href="petit_treatment_philosophy.html">쁘띠치과 치료 원칙<span aria-hidden="true">↗</span></a><a href="../petit_root_cause.html">근본 원인을 살피는 진료<span aria-hidden="true">↗</span></a></div></details><details><summary>예방 · 습관치료</summary><div class="pv-links"><a href="../petit_prevention.html">기본은 예방과 습관<span aria-hidden="true">↗</span></a><a href="../petit_tongue_tie.html">설소대단축증<span aria-hidden="true">↗</span></a><a href="../petit_muscle_relax.html">이악물기·이갈이와 근이완치료<span aria-hidden="true">↗</span></a><a href="../petit_baby_dental_handbook.html">엄마와 아기 치과수첩<span aria-hidden="true">↗</span></a></div></details><details><summary>자연치아살리기</summary><div class="pv-links"><a href="../petit_natural_tooth.html">자연치아 보존<span aria-hidden="true">↗</span></a><a href="../petit_save_tooth_guide.html">엠도게인·MTA 상세 안내<span aria-hidden="true">↗</span></a><a href="../petit_resin_oneday.html">무삭제·최소삭제 레진<span aria-hidden="true">↗</span></a><a href="../petit_periodontitis.html">치주질환과 재생치료<span aria-hidden="true">↗</span></a><a href="../petit_nerve.html">신경치료<span aria-hidden="true">↗</span></a></div></details><details><summary>바른턱얼굴 교합치료</summary><div class="pv-links"><a href="../petit_treatment_by_age.html">생애주기별 교합치료<span aria-hidden="true">↗</span></a><a href="../petit_smile_design.html">바른미소디자인<span aria-hidden="true">↗</span></a><a href="../petit_consultation_widget.html">교합재건 상담 안내<span aria-hidden="true">↗</span></a><a href="../petit_diagnosis.html">정밀 교합진단<span aria-hidden="true">↗</span></a><a href="../petit_occlusion_selfcheck.html">교합질환 자가체크<span aria-hidden="true">↗</span></a></div></details><details><summary>일반진료</summary><div class="pv-links"><a href="../petit_general.html">기본진료<span aria-hidden="true">↗</span></a><a href="../petit_implant.html">임플란트<span aria-hidden="true">↗</span></a><a href="../petit_denture.html">틀니<span aria-hidden="true">↗</span></a><a href="../petit_cavity.html">충치<span aria-hidden="true">↗</span></a><a href="../petit_sensitive.html">시린 치아<span aria-hidden="true">↗</span></a></div></details><details><summary>바른미소스파와 생활</summary><div class="pv-links"><a href="../petit_dental_spa.html">쁘띠 바른미소스파<span aria-hidden="true">↗</span></a><a href="../petit_beautiful_treatment.html">쁘띠 나다운 얼굴<span aria-hidden="true">↗</span></a><a href="../petit_foana_brand.html">FöANa × 쁘띠치과<span aria-hidden="true">↗</span></a></div></details><details><summary>교육 · 진료 가이드</summary><div class="pv-links"><a href="../petit_occlusion_edu.html">교합이란 무엇인가<span aria-hidden="true">↗</span></a><a href="../petit_lifecycle_occlusion.html">태어남부터 노년까지<span aria-hidden="true">↗</span></a><a href="../petit_guide.html">온라인 진료 가이드<span aria-hidden="true">↗</span></a></div></details></div></div></section>
+<section class="pv-section"><div class="pv-wrap pv-visit"><div><h2>방문 안내</h2><p>대구시 남구 대봉로 66 2층</p><p><a class="pv-inline" href="tel:0534722828">053-472-2828</a></p></div><div class="pv-actions"><a class="btn-naver" href="https://booking.naver.com/booking/13/bizes/743904" target="_blank" rel="noopener">네이버 예약</a><a class="btn-kakao" href="https://pf.kakao.com/_xbhXYb" target="_blank" rel="noopener">카카오톡 상담</a></div></div></section>
+</main>
+<footer class="pv-footer"><div class="pv-wrap"><strong>생활의 기본, 쁘띠치과</strong><p>Basic is Magic · 기본이 기적이다.</p><p>대구시 남구 대봉로 66 2층 · 053-472-2828</p><p>홈페이지의 정보는 일반적인 안내이며, 치료의 적합성과 결과는 개인의 상태에 따라 다를 수 있습니다.</p></div></footer>
+</body></html>
